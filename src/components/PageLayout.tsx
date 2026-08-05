@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { Nav } from './Nav'
 
 export function PageLayout() {
   return (
@@ -7,11 +8,7 @@ export function PageLayout() {
         <NavLink to="/" className="app-brand">
           FAQ Helper
         </NavLink>
-        <nav className="app-nav" aria-label="Main">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-        </nav>
+        <Nav />
       </header>
       <main className="app-main">
         <Outlet />
