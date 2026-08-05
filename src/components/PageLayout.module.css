@@ -1,0 +1,46 @@
+.root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.brand {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--text-h);
+  transition: color 0.15s ease;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 42rem;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 2rem 1.5rem 3rem;
+  }
+}

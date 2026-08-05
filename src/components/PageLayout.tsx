@@ -1,16 +1,17 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { Nav } from './Nav'
+import styles from './PageLayout.module.css'
 
 export function PageLayout() {
   return (
-    <div className="app">
-      <header className="app-header">
-        <NavLink to="/" className="app-brand">
+    <div className={styles.root}>
+      <header className={styles.header}>
+        <NavLink to="/" className={styles.brand}>
           FAQ Helper
         </NavLink>
         <Nav />
       </header>
-      <main className="app-main">
+      <main className={styles.main}>
         <Outlet />
       </main>
     </div>

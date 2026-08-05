@@ -1,4 +1,5 @@
 import { Accordion, type AccordionEntry } from '../components/Accordion'
+import styles from './FaqPage.module.css'
 
 const faqItems: AccordionEntry[] = [
   {
@@ -30,14 +31,16 @@ const faqItems: AccordionEntry[] = [
 
 export function FaqPage() {
   return (
-    <article className="faq">
-      <header className="faq-hero">
+    <article className={styles.page}>
+      <header className={styles.hero}>
         <h1>Frequently asked questions</h1>
-        <p className="faq-intro">
+        <p className={styles.intro}>
           Quick answers about AI tooling and agentic workflows in this demo app.
         </p>
       </header>
-      <Accordion items={faqItems} />
+      <section className={styles.content} aria-label="FAQ list">
+        <Accordion items={faqItems} />
+      </section>
     </article>
   )
 }

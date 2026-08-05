@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import './Accordion.css'
+import styles from './Accordion.module.css'
 
 export type AccordionEntry = {
   question: string
@@ -19,25 +19,25 @@ export function Accordion({ items }: AccordionProps) {
   }
 
   return (
-    <div className="accordion">
+    <div className={styles.root}>
       {items.map((item, index) => {
         const isOpen = openIndex === index
         const triggerId = `${baseId}-trigger-${index}`
         const panelId = `${baseId}-panel-${index}`
 
         return (
-          <div key={item.question} className="accordion-item">
-            <h3 className="accordion-heading">
+          <div key={item.question} className={styles.item}>
+            <h3 className={styles.heading}>
               <button
                 type="button"
                 id={triggerId}
-                className="accordion-trigger"
+                className={styles.trigger}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
               >
-                <span className="accordion-trigger-label">{item.question}</span>
-                <span className="accordion-icon" aria-hidden="true">
+                <span className={styles.triggerLabel}>{item.question}</span>
+                <span className={styles.icon} aria-hidden="true">
                   {isOpen ? '−' : '+'}
                 </span>
               </button>
@@ -47,7 +47,7 @@ export function Accordion({ items }: AccordionProps) {
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="accordion-panel"
+              className={styles.panel}
             >
               <p>{item.answer}</p>
             </div>
